@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: webai-plant-disease
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 2 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: webai-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1

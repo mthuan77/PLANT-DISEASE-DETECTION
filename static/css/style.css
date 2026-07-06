@@ -1,0 +1,576 @@
+/* ============================================================
+   WEBAI - NHẬN DIỆN BỆNH CÂY TRỒNG - STYLESHEET CHÍNH
+   ============================================================ */
+
+:root {
+  --primary: #2e7d32;
+  --primary-dark: #1b5e20;
+  --primary-light: #e8f5e9;
+  --accent: #ff8f00;
+  --danger: #c62828;
+  --success: #2e7d32;
+  --text-dark: #1f2d1f;
+  --text-muted: #5f6f5f;
+  --border: #d7e3d7;
+  --bg: #f4f8f4;
+  --card-bg: #ffffff;
+  --shadow: 0 2px 10px rgba(46, 125, 50, 0.08);
+  --shadow-lg: 0 8px 24px rgba(46, 125, 50, 0.12);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  text-align: center;
+  padding: 28px 16px 20px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.9rem;
+  color: var(--primary-dark);
+  margin: 0 0 6px;
+}
+
+header p {
+  color: var(--text-muted);
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  background: var(--card-bg);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: var(--shadow);
+  width: fit-content;
+  margin: 0 auto;
+}
+
+nav a {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+nav a:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+nav a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------------- CARD ---------------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 12px;
+}
+
+.card h3 {
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+/* ---------------- UPLOAD FORM ---------------- */
+#upload-form, .upload-zone {
+  text-align: center;
+  padding: 30px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--primary-light);
+  transition: border-color 0.2s ease;
+}
+
+#upload-form.dragover, .upload-zone.dragover {
+  border-color: var(--primary);
+  background: #d7ecd8;
+}
+
+#file-input {
+  display: none;
+}
+
+.btn-primary, .btn-success, .btn-secondary, .btn-danger {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #eceff1;
+  color: var(--text-dark);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-primary:hover, .btn-success:hover, .btn-secondary:hover, .btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary:disabled, .btn-success:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------------- PREVIEW / IMAGE ---------------- */
+#preview-container, .preview-container {
+  text-align: center;
+  margin-top: 22px;
+}
+
+#image-preview, .image-preview, #webcam-canvas, #webcam-video {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 14px 0;
+  background: #000;
+}
+
+/* ---------------- LOADING SPINNER ---------------- */
+#loading, .loading-box {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  border: 4px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- RESULT CARD ---------------- */
+.result-card {
+  background: #fafdf9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-top: 18px;
+}
+
+.result-card h3 {
+  margin-top: 0;
+  color: var(--primary-dark);
+}
+
+.text-danger { color: var(--danger); font-weight: 700; }
+.text-success { color: var(--success); font-weight: 700; }
+
+.treatment-box, .top3-box {
+  background: var(--primary-light);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+
+.top3-box ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.top3-box li {
+  margin: 4px 0;
+}
+
+/* Bar chart for top-3 (CSS based) */
+.top3-bars { margin-top: 12px; }
+.top3-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.top3-bar-label {
+  width: 230px;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  text-align: right;
+  flex-shrink: 0;
+}
+.top3-bar-track {
+  flex: 1;
+  background: #e3ece3;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 18px;
+}
+.top3-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #66bb6a);
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+.top3-bar-fill.rank1 { background: linear-gradient(90deg, var(--accent), #ffb74d); }
+.top3-bar-value {
+  width: 56px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ---------------- HIDDEN UTIL ---------------- */
+.hidden { display: none !important; }
+
+/* ---------------- WEBCAM PAGE ---------------- */
+.webcam-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.webcam-status {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ---------------- HISTORY PAGE ---------------- */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--primary-light);
+  border-radius: var(--radius);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-group label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.filter-group select, .filter-group input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  background: #fff;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+table.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+table.history-table th, table.history-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+table.history-table th {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+table.history-table tbody tr:hover {
+  background: #f5faf5;
+}
+
+table.history-table img.thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-healthy { background: #e6f4ea; color: var(--primary-dark); }
+.badge-disease { background: #fdecea; color: var(--danger); }
+.badge-source { background: #e3eefd; color: #1565c0; }
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state .icon { font-size: 2.6rem; margin-bottom: 10px; }
+
+.table-wrapper {
+  overflow-x: auto;
+  max-height: 560px;
+  overflow-y: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* ---------------- DISEASES (THONG TIN BENH) PAGE ---------------- */
+.disease-filter {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.disease-filter button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.disease-filter button:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.disease-filter button.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.disease-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.disease-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border-left: 5px solid var(--primary);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.disease-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.disease-card.healthy { border-left-color: #43a047; }
+.disease-card.disease { border-left-color: var(--danger); }
+
+.disease-card h4 {
+  margin: 0 0 4px;
+  color: var(--text-dark);
+  font-size: 1.05rem;
+}
+
+.disease-card .name-en {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 0 0 10px;
+}
+
+.disease-card .crop-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.crop-tomato { background: #ffe0e0; color: #c62828; }
+.crop-potato { background: #fff3cd; color: #8a6500; }
+.crop-corn   { background: #fff0d6; color: #b06800; }
+
+.disease-card .section-label {
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--primary-dark);
+  margin-top: 10px;
+  display: block;
+}
+
+.disease-card p, .disease-card ol {
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+  color: var(--text-dark);
+}
+
+.disease-card ol {
+  padding-left: 18px;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 20px 0;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 600px) {
+  header h1 { font-size: 1.4rem; }
+  .card { padding: 18px; }
+  .filter-actions { margin-left: 0; width: 100%; }
+  table.history-table { font-size: 0.78rem; }
+  .top3-bar-label { width: 140px; }
+}
+
+/* ── AUTH PAGES ── */
+.auth-card {
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 36px 32px;
+}
+.auth-card h2 {
+  margin-top: 0;
+  color: var(--primary-dark);
+  font-size: 1.4rem;
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+}
+.auth-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.auth-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+/* ── FORM GROUPS ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.form-group input, .form-group select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+}
+
+/* ── FLASH MESSAGES ── */
+.flash-container { margin-bottom: 16px; }
+.flash {
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.flash-success { background: #e8f5e9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+.flash-danger  { background: #fdecea; color: #b71c1c; border-left: 4px solid #c62828; }
+.flash-warning { background: #fff8e1; color: #7f5900; border-left: 4px solid #f9a825; }
+.flash-info    { background: #e3f2fd; color: #0d47a1; border-left: 4px solid #1565c0; }

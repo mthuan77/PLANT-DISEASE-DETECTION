@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+
+# Database (sinh ra khi chạy — không commit)
+database.db
+instance/
+
+# Uploads (ảnh user — không commit)
+static/uploads/*.jpg
+static/uploads/*.jpeg
+static/uploads/*.png
+static/uploads/*.JPG
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Model nặng — dùng Git LFS hoặc upload tay lên Render
+# model/model.h5

@@ -1,0 +1,7 @@
+flask
+flask-sqlalchemy
+tensorflow
+numpy
+Pillow
+werkzeug
+gunicorn

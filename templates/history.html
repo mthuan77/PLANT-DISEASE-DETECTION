@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Lịch sử — WebAI{% endblock %}
+{% block content %}
+<main class="card">
+        <h2>🕒 Lịch sử nhận diện</h2>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-disease">Loại bệnh</label>
+            <select id="filter-disease">
+              <option value="">— Tất cả —</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-from">Từ ngày</label>
+            <input type="date" id="filter-from" />
+          </div>
+          <div class="filter-group">
+            <label for="filter-to">Đến ngày</label>
+            <input type="date" id="filter-to" />
+          </div>
+          <div class="filter-actions">
+            <button id="btn-apply-filter" class="btn-primary">🔍 Lọc</button>
+            <button id="btn-reset-filter" class="btn-secondary">↺ Reset</button>
+            <a id="btn-export-csv" class="btn-success" href="/export-csv">⬇ Xuất CSV</a>
+            <button id="btn-clear-all" class="btn-danger">🗑 Xóa tất cả</button>
+          </div>
+        </div>
+
+        <div id="history-count" style="margin-bottom:12px; color:var(--text-muted); font-size:0.88rem;"></div>
+
+        <div class="table-wrapper">
+          <table class="history-table" id="history-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Ảnh</th>
+                <th>Tên bệnh</th>
+                <th>Độ tin cậy</th>
+                <th>Top 2</th>
+                <th>Thời gian</th>
+                <th>Nguồn</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="icon">📭</div>
+          <p>Chưa có lịch sử nhận diện nào phù hợp với bộ lọc.</p>
+        </div>
+      </main>
+<script>
+      const tbody = document.getElementById("history-tbody");
+      const emptyState = document.getElementById("empty-state");
+      const historyCount = document.getElementById("history-count");
+      const filterDisease = document.getElementById("filter-disease");
+      const filterFrom = document.getElementById("filter-from");
+      const filterTo = document.getElementById("filter-to");
+      const exportBtn = document.getElementById("btn-export-csv");
+
+      function isHealthy(name) {
+        return name.toLowerCase().includes("khỏe mạnh");
+      }
+
+      async function loadHistory() {
+        const params = new URLSearchParams();
+        if (filterDisease.value) params.append("disease", filterDisease.value);
+        if (filterFrom.value) params.append("from", filterFrom.value);
+        if (filterTo.value) params.append("to", filterTo.value);
+
+        const res = await fetch("/api/history?" + params.toString());
+        const data = await res.json();
+
+        tbody.innerHTML = "";
+
+        if (data.records.length === 0) {
+          emptyState.classList.remove("hidden");
+          historyCount.textContent = "";
+        } else {
+          emptyState.classList.add("hidden");
+          historyCount.textContent = `Hiển thị ${data.records.length} bản ghi.`;
+
+          data.records.forEach((rec, index) => {
+            const tr = document.createElement("tr");
+            const badgeClass = isHealthy(rec.disease_name) ? "badge-healthy" : "badge-disease";
+            const sourceIcon = rec.source === "Webcam" ? "📷" : "📤";
+
+            tr.innerHTML = `
+              <td>${index + 1}</td>
+              <td><img class="thumb" src="/static/uploads/${rec.image_filename}" onerror="this.src='/static/uploads/placeholder.png'; this.style.opacity=0.3;" /></td>
+              <td><span class="badge ${badgeClass}">${rec.disease_name}</span></td>
+              <td>${rec.confidence}</td>
+              <td>${rec.top2_name ? rec.top2_name + " (" + rec.top2_confidence + ")" : "—"}</td>
+              <td>${rec.timestamp}</td>
+              <td><span class="badge badge-source">${sourceIcon} ${rec.source}</span></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        // Cập nhật link xuất CSV theo bộ lọc hiện tại
+        exportBtn.href = "/export-csv?" + params.toString();
+      }
+
+      async function loadDiseaseOptions() {
+        const res = await fetch("/api/history?limit=all");
+        const data = await res.json();
+        const names = [...new Set(data.records.map((r) => r.disease_name))].sort();
+        names.forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          filterDisease.appendChild(opt);
+        });
+      }
+
+      document.getElementById("btn-apply-filter").addEventListener("click", loadHistory);
+
+      document.getElementById("btn-reset-filter").addEventListener("click", function () {
+        filterDisease.value = "";
+        filterFrom.value = "";
+        filterTo.value = "";
+        loadHistory();
+      });
+
+      document.getElementById("btn-clear-all").addEventListener("click", async function () {
+        if (!confirm("Bạn có chắc muốn xóa TOÀN BỘ lịch sử nhận diện? Hành động này không thể hoàn tác.")) return;
+        await fetch("/api/history/clear", { method: "POST" });
+        loadHistory();
+      });
+
+      loadDiseaseOptions();
+      loadHistory();
+    </script>
+{% endblock %}

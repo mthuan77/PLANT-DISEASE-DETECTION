@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Webcam — WebAI{% endblock %}
+{% block content %}
+<main class="card">
+        <h2>Chụp ảnh trực tiếp qua Webcam</h2>
+        <p class="webcam-status" id="webcam-status">
+          Nhấn "Mở Camera" và cho phép trình duyệt truy cập webcam của bạn.
+          Lưu ý: webcam chỉ hoạt động trên <strong>localhost</strong> hoặc kết nối <strong>HTTPS</strong>.
+        </p>
+
+        <div style="text-align:center;">
+          <video id="webcam-video" autoplay playsinline class="hidden"></video>
+          <canvas id="webcam-canvas" class="hidden"></canvas>
+        </div>
+
+        <div class="webcam-controls">
+          <button id="btn-open-camera" class="btn-primary">📷 Mở Camera</button>
+          <button id="btn-capture" class="btn-success hidden">📸 Chụp & Nhận diện</button>
+          <button id="btn-retake" class="btn-secondary hidden">🔄 Chụp lại</button>
+          <button id="btn-close-camera" class="btn-danger hidden">⛔ Tắt Camera</button>
+        </div>
+
+        <div id="loading" class="hidden">
+          <div class="spinner"></div>
+          <p>Mô hình đang phân tích đặc trưng pixel, vui lòng đợi trong giây lát...</p>
+        </div>
+
+        <div id="result-container" class="hidden">
+          <div class="result-card">
+            <h3>📋 KẾT QUẢ CHẨN ĐOÁN</h3>
+            <p>
+              <strong>Kết luận bệnh lý:</strong>
+              <span id="res-name" class="text-danger"></span>
+            </p>
+            <p>
+              <strong>Độ tin cậy tổng thể:</strong>
+              <span id="res-conf" class="text-success"></span>
+            </p>
+
+            <div class="treatment-box">
+              <strong>🛡️ Biện pháp xử lý khuyến nghị:</strong>
+              <p id="res-treatment"></p>
+            </div>
+
+            <div class="top3-box">
+              <strong>📊 Phân tích xác suất Top 3 lớp cao nhất:</strong>
+              <div id="res-top3-list" class="top3-bars"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+<script src="/static/js/webcam.js"></script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Thông tin bệnh — WebAI{% endblock %}
+{% block content %}
+<main class="card">
+        <h2>📖 Thư viện tra cứu bệnh cây trồng</h2>
+        <p style="color:var(--text-muted); margin-top:-6px;">
+          Đầy đủ thông tin triệu chứng, nguyên nhân, điều kiện phát sinh và hướng dẫn xử lý
+          cho 10 lớp bệnh / khỏe mạnh mà hệ thống có thể nhận diện.
+        </p>
+
+        <div class="disease-filter" id="crop-filter">
+          <button data-crop="all" class="active">🌐 Tất cả</button>
+          <button data-crop="tomato">🍅 Cà chua</button>
+          <button data-crop="potato">🥔 Khoai tây</button>
+          <button data-crop="corn">🌽 Ngô</button>
+        </div>
+
+        <div class="disease-grid" id="disease-grid">
+          <p style="text-align:center; color:var(--text-muted);">Đang tải dữ liệu...</p>
+        </div>
+      </main>
+<script>
+      const grid = document.getElementById("disease-grid");
+      const filterButtons = document.querySelectorAll("#crop-filter button");
+      let allDiseases = [];
+      let currentFilter = "all";
+
+      const cropBadgeClass = { tomato: "crop-tomato", potato: "crop-potato", corn: "crop-corn" };
+
+      function renderDiseases() {
+        const filtered = currentFilter === "all"
+          ? allDiseases
+          : allDiseases.filter((d) => d.crop === currentFilter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Không có dữ liệu phù hợp.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((d) => {
+            const cardClass = d.is_healthy ? "healthy" : "disease";
+            const treatmentItems = d.treatment.map((t) => `<li>${t}</li>`).join("");
+            return `
+              <div class="disease-card ${cardClass}">
+                <span class="crop-badge ${cropBadgeClass[d.crop]}">${d.crop_label}</span>
+                <h4>${d.is_healthy ? "✅" : "🦠"} ${d.name_vi}</h4>
+                <p class="name-en">${d.name_en}</p>
+
+                <span class="section-label">🔍 Triệu chứng</span>
+                <p>${d.symptoms}</p>
+
+                <span class="section-label">🧬 Nguyên nhân</span>
+                <p>${d.cause}</p>
+
+                <span class="section-label">🌦️ Điều kiện phát sinh</span>
+                <p>${d.conditions}</p>
+
+                <span class="section-label">🛡️ Hướng dẫn xử lý</span>
+                <ol>${treatmentItems}</ol>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          currentFilter = this.dataset.crop;
+          renderDiseases();
+        });
+      });
+
+      fetch("/static/data/disease_info.json")
+        .then((res) => res.json())
+        .then((data) => {
+          allDiseases = data;
+          renderDiseases();
+        })
+        .catch(() => {
+          grid.innerHTML = `<p style="text-align:center; color:var(--danger);">Không thể tải dữ liệu thông tin bệnh.</p>`;
+        });
+    </script>
+{% endblock %}

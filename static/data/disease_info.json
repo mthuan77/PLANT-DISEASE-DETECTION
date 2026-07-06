@@ -1,0 +1,172 @@
+[
+  {
+    "key": "Corn_(maize)___Common_rust_",
+    "name_vi": "Bệnh gỉ sắt trên cây ngô (bắp)",
+    "name_en": "Corn (maize) - Common Rust",
+    "crop": "corn",
+    "crop_label": "Ngô (bắp)",
+    "is_healthy": false,
+    "symptoms": "Xuất hiện các đốm nhỏ màu nâu cam hoặc nâu đỏ giống bột gỉ sắt, nổi gồ lên trên cả hai mặt lá. Khi bệnh nặng, các đốm liên kết thành dải lớn làm lá khô vàng và rách.",
+    "cause": "Do nấm Puccinia sorghi gây ra. Bào tử nấm phát tán theo gió và bám vào lá, nảy mầm trong điều kiện ẩm độ cao.",
+    "conditions": "Phát sinh mạnh trong điều kiện thời tiết ẩm mát (nhiệt độ 16–25°C), độ ẩm không khí cao, thường gặp vào đầu và cuối mùa mưa.",
+    "treatment": [
+      "Sử dụng giống ngô kháng bệnh khi gieo trồng vụ sau.",
+      "Phun thuốc trừ nấm chứa Azoxystrobin hoặc Propiconazole ngay khi phát hiện đốm gỉ sắt đầu tiên.",
+      "Tiêu hủy tàn dư cây bệnh sau thu hoạch, không để mầm bệnh tồn lưu trong đất.",
+      "Bón phân cân đối, tránh bón thừa đạm làm cây yếu, dễ nhiễm bệnh."
+    ]
+  },
+  {
+    "key": "Corn_(maize)___healthy",
+    "name_vi": "Cây ngô (bắp) khỏe mạnh",
+    "name_en": "Corn (maize) - Healthy",
+    "crop": "corn",
+    "crop_label": "Ngô (bắp)",
+    "is_healthy": true,
+    "symptoms": "Lá có màu xanh đậm đồng nhất, bề mặt lá phẳng mịn, không có đốm hoặc vết bất thường. Cây sinh trưởng và phát triển bình thường.",
+    "cause": "Không áp dụng — đây là trạng thái cây khỏe mạnh, không nhiễm bệnh.",
+    "conditions": "Cây phát triển tốt trong điều kiện canh tác phù hợp: đất tơi xốp, đủ nước, đủ ánh sáng và dinh dưỡng cân đối.",
+    "treatment": [
+      "Duy trì chế độ tưới nước đều đặn, tránh ngập úng hoặc khô hạn kéo dài.",
+      "Bón phân cân đối NPK theo từng giai đoạn sinh trưởng của cây.",
+      "Kiểm tra định kỳ 7–10 ngày/lần để phát hiện sớm dấu hiệu sâu bệnh nếu có.",
+      "Làm cỏ và tạo độ thông thoáng cho ruộng ngô."
+    ]
+  },
+  {
+    "key": "Potato___Early_blight",
+    "name_vi": "Bệnh đốm vòng (sớm) trên cây khoai tây",
+    "name_en": "Potato - Early Blight",
+    "crop": "potato",
+    "crop_label": "Khoai tây",
+    "is_healthy": false,
+    "symptoms": "Các đốm nâu hình tròn với vòng đồng tâm rõ rệt (giống mắt bò) xuất hiện trên lá già trước, sau đó lan dần lên lá non. Lá bệnh nặng sẽ khô và rụng sớm.",
+    "cause": "Do nấm Alternaria solani gây ra, thường tấn công cây đã suy yếu hoặc thiếu dinh dưỡng.",
+    "conditions": "Phát sinh khi nhiệt độ ấm (24–29°C) kết hợp độ ẩm cao, thường gặp vào giữa và cuối vụ khi cây đã lớn tuổi.",
+    "treatment": [
+      "Luân canh với cây trồng khác họ cà (không trồng khoai tây, cà chua liên tiếp trên cùng diện tích).",
+      "Phun thuốc trừ nấm như Chlorothalonil hoặc Mancozeb định kỳ 7–10 ngày khi bệnh xuất hiện.",
+      "Tỉa bỏ lá già sát gốc để tăng độ thông thoáng, giảm độ ẩm trong tán lá.",
+      "Bón phân cân đối, tăng cường Kali giúp cây tăng đề kháng."
+    ]
+  },
+  {
+    "key": "Potato___Late_blight",
+    "name_vi": "Bệnh sương mai (muộn) trên cây khoai tây",
+    "name_en": "Potato - Late Blight",
+    "crop": "potato",
+    "crop_label": "Khoai tây",
+    "is_healthy": false,
+    "symptoms": "Vết bệnh ban đầu là đốm xanh đậm sũng nước ở mép lá, sau đó lan rộng nhanh thành màu nâu đen. Mặt dưới lá có thể thấy lớp tơ nấm trắng mịn vào sáng sớm.",
+    "cause": "Do nấm Phytophthora infestans gây ra — đây là loại nấm lây lan rất nhanh, từng gây ra nạn đói khoai tây lịch sử ở Ireland.",
+    "conditions": "Bệnh nguy hiểm, lây lan rất nhanh trong điều kiện mưa ẩm kéo dài, nhiệt độ mát (15–20°C), độ ẩm không khí trên 90%.",
+    "treatment": [
+      "Phun phòng bệnh sớm bằng thuốc gốc Đồng (Copper Oxychloride) trước mùa mưa.",
+      "Khi phát hiện bệnh, dùng ngay thuốc đặc trị chứa Metalaxyl hoặc Mancozeb + Metalaxyl (ví dụ Ridomil Gold).",
+      "Hạn chế tưới nước vào buổi chiều muộn để giảm độ ẩm trên lá vào ban đêm.",
+      "Tiêu hủy ngay các cây bệnh nặng để tránh lây lan ra cả ruộng."
+    ]
+  },
+  {
+    "key": "Potato___healthy",
+    "name_vi": "Cây khoai tây khỏe mạnh",
+    "name_en": "Potato - Healthy",
+    "crop": "potato",
+    "crop_label": "Khoai tây",
+    "is_healthy": true,
+    "symptoms": "Lá xanh tươi, không có đốm bệnh hoặc dấu hiệu héo úa. Thân cây cứng cáp, tán lá phát triển đều.",
+    "cause": "Không áp dụng — đây là trạng thái cây khỏe mạnh, không nhiễm bệnh.",
+    "conditions": "Cây phát triển tốt trong điều kiện đất thoát nước tốt, đủ ánh sáng và chăm sóc đúng kỹ thuật.",
+    "treatment": [
+      "Bón thêm phân Kali vào giai đoạn nuôi củ để tăng năng suất và chất lượng củ.",
+      "Giữ đất thông thoáng, tránh đất bị nén chặt ảnh hưởng đến rễ và củ.",
+      "Theo dõi định kỳ thời tiết ẩm mưa để chủ động phun phòng bệnh sương mai.",
+      "Tưới nước đều đặn, tránh để đất quá khô hoặc quá ẩm."
+    ]
+  },
+  {
+    "key": "Tomato___Bacterial_spot",
+    "name_vi": "Bệnh đốm vi khuẩn trên cây cà chua",
+    "name_en": "Tomato - Bacterial Spot",
+    "crop": "tomato",
+    "crop_label": "Cà chua",
+    "is_healthy": false,
+    "symptoms": "Các đốm nhỏ màu nâu đen, viền vàng, sũng nước xuất hiện trên lá, thân và cả quả. Đốm trên quả thường sần sùi, lõm xuống.",
+    "cause": "Do vi khuẩn Xanthomonas campestris pv. vesicatoria gây ra, lây lan qua nước mưa, sương và dụng cụ canh tác.",
+    "conditions": "Phát sinh mạnh trong điều kiện mưa nhiều, độ ẩm cao, đặc biệt khi tưới phun mưa trực tiếp lên lá.",
+    "treatment": [
+      "Tránh tưới nước theo kiểu phun mưa trực tiếp lên lá, nên tưới gốc.",
+      "Phun hỗn hợp thuốc gốc Đồng (Copper) kết hợp Kasugamycin để diệt khuẩn.",
+      "Loại bỏ triệt để các cây nhiễm bệnh nặng, tránh để lây lan ra cả vườn.",
+      "Khử trùng dụng cụ cắt tỉa giữa các lần sử dụng trên cây khác nhau."
+    ]
+  },
+  {
+    "key": "Tomato___Early_blight",
+    "name_vi": "Bệnh đốm vòng (sớm) trên cây cà chua",
+    "name_en": "Tomato - Early Blight",
+    "crop": "tomato",
+    "crop_label": "Cà chua",
+    "is_healthy": false,
+    "symptoms": "Đốm nâu hình tròn với vòng đồng tâm xuất hiện ở lá già trước tiên, viền đốm thường có màu vàng. Bệnh nặng làm lá héo khô và rụng từ dưới lên.",
+    "cause": "Do nấm Alternaria solani gây ra, tấn công chủ yếu vào lá già và cây đang trong giai đoạn ra hoa, đậu quả.",
+    "conditions": "Phát sinh khi nhiệt độ ấm, độ ẩm cao, đặc biệt vào giai đoạn cây mang trái nặng khiến sức đề kháng giảm.",
+    "treatment": [
+      "Cắt tỉa các lá già bị bệnh ở tầng dưới để hạn chế bào tử nấm bắn lên theo nước tưới.",
+      "Phun thuốc chứa Difenoconazole hoặc Mancozeb theo định kỳ 7–10 ngày.",
+      "Làm giàn, cắm cọc giữ cây thẳng để tăng độ thông thoáng cho gốc.",
+      "Bón phân cân đối, không bón thừa đạm vào giai đoạn cây mang trái."
+    ]
+  },
+  {
+    "key": "Tomato___Late_blight",
+    "name_vi": "Bệnh sương mai (muộn) trên cây cà chua",
+    "name_en": "Tomato - Late Blight",
+    "crop": "tomato",
+    "crop_label": "Cà chua",
+    "is_healthy": false,
+    "symptoms": "Vết đốm sũng nước màu xanh đậm đến nâu đen, lan rộng rất nhanh trên lá, thân và quả. Quả bị bệnh có vết nâu cứng, không ăn được.",
+    "cause": "Do nấm Phytophthora infestans gây ra — cùng loại nấm gây bệnh sương mai trên khoai tây, lây lan cực nhanh trong điều kiện thuận lợi.",
+    "conditions": "Bùng phát mạnh trong mùa mưa, độ ẩm không khí cao kéo dài, nhiệt độ mát về đêm.",
+    "treatment": [
+      "Cắt giảm độ ẩm trong vườn trồng, tăng khoảng cách giữa các cây để thông thoáng.",
+      "Phun thuốc đặc trị sương mai chứa Mancozeb + Metalaxyl hoặc Cymoxanil ngay khi xuất hiện vết bệnh đầu tiên.",
+      "Không trồng cà chua gần ruộng khoai tây để tránh lây lan chéo giữa 2 loại cây.",
+      "Thu hoạch và tiêu hủy ngay các quả, lá bị bệnh nặng."
+    ]
+  },
+  {
+    "key": "Tomato___Leaf_Mold",
+    "name_vi": "Bệnh nấm mốc lá trên cây cà chua",
+    "name_en": "Tomato - Leaf Mold",
+    "crop": "tomato",
+    "crop_label": "Cà chua",
+    "is_healthy": false,
+    "symptoms": "Mặt trên lá xuất hiện đốm vàng nhạt, mặt dưới lá có lớp mốc nhung màu xanh ô liu đến nâu. Bệnh nặng làm lá cuộn lại và khô rụng.",
+    "cause": "Do nấm Passalora fulva (trước đây gọi là Fulvia fulva) gây ra, đặc biệt phổ biến trong nhà màng, nhà kính.",
+    "conditions": "Phát sinh mạnh khi độ ẩm không khí trong vườn/nhà màng vượt 85%, thông gió kém, mật độ trồng quá dày.",
+    "treatment": [
+      "Tăng cường thông gió trong nhà màng, mở cửa lưới vào thời điểm độ ẩm cao.",
+      "Giảm mật độ trồng để cây có đủ không gian lưu thông không khí.",
+      "Sử dụng thuốc phun trị nấm nhóm gốc Triazole hoặc Chlorothalonil khi phát hiện bệnh.",
+      "Tránh tưới nước làm ướt lá vào buổi chiều tối."
+    ]
+  },
+  {
+    "key": "Tomato___healthy",
+    "name_vi": "Cây cà chua khỏe mạnh",
+    "name_en": "Tomato - Healthy",
+    "crop": "tomato",
+    "crop_label": "Cà chua",
+    "is_healthy": true,
+    "symptoms": "Lá xanh tươi, không có đốm hoặc dấu hiệu héo úa. Cây sinh trưởng mạnh, ra hoa và đậu quả bình thường.",
+    "cause": "Không áp dụng — đây là trạng thái cây khỏe mạnh, không nhiễm bệnh.",
+    "conditions": "Cây phát triển tốt khi được chăm sóc đúng kỹ thuật: đủ nắng, đủ nước, đất thoát nước tốt.",
+    "treatment": [
+      "Duy trì tỉa bớt chồi phụ (tỉa nhánh) để cây tập trung dinh dưỡng vào quả.",
+      "Bón phân hữu cơ định kỳ để tăng cường sức đề kháng tự nhiên cho cây.",
+      "Làm giàn, cắm cọc hỗ trợ cây đứng vững khi mang trái nặng.",
+      "Theo dõi định kỳ để phát hiện sớm các dấu hiệu sâu bệnh nếu có."
+    ]
+  }
+]

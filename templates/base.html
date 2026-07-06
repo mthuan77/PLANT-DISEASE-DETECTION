@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}WebAI — Nhận diện bệnh cây trồng{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🌿 WebAI — Nhận Diện Bệnh Cây Trồng</h1>
+    <p>Hỗ trợ chẩn đoán bệnh lý thông minh dựa trên kiến trúc MobileNetV2</p>
+
+    {% if current_user %}
+    <nav>
+      <a href="/"        {% if request.path == '/'          %}class="active"{% endif %}>📤 Upload</a>
+      <a href="/webcam"  {% if request.path == '/webcam'    %}class="active"{% endif %}>📷 Webcam</a>
+      <a href="/history" {% if request.path == '/history'   %}class="active"{% endif %}>🕒 Lịch sử</a>
+      <a href="/diseases"{% if request.path == '/diseases'  %}class="active"{% endif %}>📖 Thông tin bệnh</a>
+      {% if current_user.role == 'admin' %}
+      <a href="/admin/users" {% if request.path.startswith('/admin') %}class="active"{% endif %}>⚙️ Quản trị</a>
+      {% endif %}
+      <a href="/change-password">🔑 Đổi mật khẩu</a>
+      <a href="/logout" style="color:#c62828;">🚪 Đăng xuất ({{ current_user.username }})</a>
+    </nav>
+    {% else %}
+    <nav>
+      <a href="/login"    {% if request.path == '/login'    %}class="active"{% endif %}>🔐 Đăng nhập</a>
+      <a href="/register" {% if request.path == '/register' %}class="active"{% endif %}>📝 Tạo tài khoản</a>
+    </nav>
+    {% endif %}
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+</div>
+</body>
+</html>
