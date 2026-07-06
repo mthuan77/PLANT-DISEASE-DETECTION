@@ -9,6 +9,10 @@ venv/
 database.db
 instance/
 
+images_test/
+train_notebook/plant_disease_10_classes/
+train_notebook/best_model_checkpoint.h5
+train_notebook/plant_disease_model.h5
 # Uploads (ảnh user — không commit)
 static/uploads/*.jpg
 static/uploads/*.jpeg
